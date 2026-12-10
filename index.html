@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-40x8M1buLhxPrSCFwyQZjOBgYQw1fiGKUx/rYOTdOj4=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bar TEACHER｜大人の放課後へ。小野田駅から徒歩2分のバー（山陽小野田市）</title>
 <meta name="claude:search" content="Bar TEACHER（山陽小野田市のバー）の公式ホームページの確認用ページ。幕が開く演出のあと、名物の飲むスイーツやバブルカクテル、メニューと料金、席、よくある質問、アクセスを縦にスクロールして見る。深緑の黒板と金色を基調にした、動きのある店舗サイト。">
@@ -1326,6 +1328,9 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 .mslide__b[hidden]{display:none}
 .menu--slide .card,.menu--slide .is-wide .card{padding-top:58px}
 @media (max-width:860px){.menu--list .card,.menu--list .is-wide .card,.menu--list .card:has(.is-food),.menu--list .card:has(.card__tag){padding:11px 16px}.menu--list .card__short{font-size:13.5px;line-height:1.5}}
+.menu--slide li[data-id=gateau] .card{padding-top:76px}
+/* v73 通知表：機械の自動送信よけの欄（人には見えない） */
+.tsu__hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 
 .card__detail{display:block;font-size:13.5px;margin-top:6px}.js .card__detail{display:none}
 .hero__en{font-family:var(--latin);font-style:italic;font-size:clamp(18px,2.2vw,26px);margin:0 0 6px;letter-spacing:.04em;background:linear-gradient(100deg,var(--brass) 0 42%,#fff8e2 50%,var(--brass) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.8s ease-out calc(var(--open,0s) + 1s) 1 forwards}
@@ -1411,7 +1416,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   <h2 id="h-find">今夜の一杯を、さがす。</h2>
   <p class="lede">2つ選ぶと、実際のメニューからおすすめを出します。迷ったままカウンターに座っても大丈夫です。</p>
   <div class="finder" style="margin-top:36px">
-    <form id="finder" onsubmit="return false">
+    <form id="finder">
       <fieldset><legend>お酒は飲みますか？</legend><div class="chips"><label class="chip"><input type="radio" name="q1" value="yes"><span>飲みます</span></label><label class="chip"><input type="radio" name="q1" value="light"><span>弱めがいい</span></label><label class="chip"><input type="radio" name="q1" value="no"><span>飲みません</span></label></div></fieldset>
       <fieldset><legend>いまの気分は？</legend><div class="chips"><label class="chip"><input type="radio" name="q2" value="sweet"><span>デザートみたいに甘く</span></label><label class="chip"><input type="radio" name="q2" value="fresh"><span>さっぱり</span></label><label class="chip"><input type="radio" name="q2" value="fruit"><span>フルーティに</span></label><label class="chip"><input type="radio" name="q2" value="strong"><span>しっかりお酒を感じたい</span></label><label class="chip"><input type="radio" name="q2" value="wow"><span>見た目で驚きたい</span></label><label class="chip"><input type="radio" name="q2" value="omakase"><span>おまかせ</span></label></div></fieldset>
     </form>
@@ -1661,13 +1666,14 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
       <fieldset class="tsu__row"><legend>カクテルの味</legend><div class="tsu__scale"><label class="tsu__o"><input type="radio" name="taste" value="1"><span>1</span></label><label class="tsu__o"><input type="radio" name="taste" value="2"><span>2</span></label><label class="tsu__o"><input type="radio" name="taste" value="3"><span>3</span></label><label class="tsu__o"><input type="radio" name="taste" value="4"><span>4</span></label><label class="tsu__o"><input type="radio" name="taste" value="5"><span>5</span></label></div></fieldset><fieldset class="tsu__row"><legend>マスターの話しやすさ</legend><div class="tsu__scale"><label class="tsu__o"><input type="radio" name="service" value="1"><span>1</span></label><label class="tsu__o"><input type="radio" name="service" value="2"><span>2</span></label><label class="tsu__o"><input type="radio" name="service" value="3"><span>3</span></label><label class="tsu__o"><input type="radio" name="service" value="4"><span>4</span></label><label class="tsu__o"><input type="radio" name="service" value="5"><span>5</span></label></div></fieldset><fieldset class="tsu__row"><legend>居心地</legend><div class="tsu__scale"><label class="tsu__o"><input type="radio" name="comfort" value="1"><span>1</span></label><label class="tsu__o"><input type="radio" name="comfort" value="2"><span>2</span></label><label class="tsu__o"><input type="radio" name="comfort" value="3"><span>3</span></label><label class="tsu__o"><input type="radio" name="comfort" value="4"><span>4</span></label><label class="tsu__o"><input type="radio" name="comfort" value="5"><span>5</span></label></div></fieldset><fieldset class="tsu__row"><legend>初めての入りやすさ</legend><div class="tsu__scale"><label class="tsu__o"><input type="radio" name="entry" value="1"><span>1</span></label><label class="tsu__o"><input type="radio" name="entry" value="2"><span>2</span></label><label class="tsu__o"><input type="radio" name="entry" value="3"><span>3</span></label><label class="tsu__o"><input type="radio" name="entry" value="4"><span>4</span></label><label class="tsu__o"><input type="radio" name="entry" value="5"><span>5</span></label></div></fieldset><fieldset class="tsu__row"><legend>料金の安心感</legend><div class="tsu__scale"><label class="tsu__o"><input type="radio" name="price" value="1"><span>1</span></label><label class="tsu__o"><input type="radio" name="price" value="2"><span>2</span></label><label class="tsu__o"><input type="radio" name="price" value="3"><span>3</span></label><label class="tsu__o"><input type="radio" name="price" value="4"><span>4</span></label><label class="tsu__o"><input type="radio" name="price" value="5"><span>5</span></label></div></fieldset>
       <fieldset class="tsu__row tsu__row--all"><legend>総合の満足度（必須）</legend><div class="tsu__stars"><label class="tsu__star"><input type="radio" name="overall" value="1" required><span aria-hidden="true">★</span><span class="sr">1</span></label><label class="tsu__star"><input type="radio" name="overall" value="2" required><span aria-hidden="true">★</span><span class="sr">2</span></label><label class="tsu__star"><input type="radio" name="overall" value="3" required><span aria-hidden="true">★</span><span class="sr">3</span></label><label class="tsu__star"><input type="radio" name="overall" value="4" required><span aria-hidden="true">★</span><span class="sr">4</span></label><label class="tsu__star"><input type="radio" name="overall" value="5" required><span aria-hidden="true">★</span><span class="sr">5</span></label></div></fieldset>
       <label class="rev__label" for="rev-text">所見（感想）</label>
-      <textarea id="rev-text" name="comment" class="rev__text" rows="5" placeholder="例：はじめてひとりで行きました。"></textarea>
+      <textarea id="rev-text" name="comment" class="rev__text" rows="5" maxlength="800" placeholder="例：はじめてひとりで行きました。"></textarea>
       <fieldset class="tsu__pub"><legend>ホームページの通知表に載せてもよいですか（任意）</legend>
         <label><input type="radio" name="publish" value="ニックネームも載せてよい"><span>ニックネームも出して、載せてよい</span></label>
         <label><input type="radio" name="publish" value="ニックネームなしで載せてよい"><span>ニックネームは出さずに、載せてよい（「30代・女性」のように出ます）</span></label>
         <label><input type="radio" name="publish" value="載せない"><span>載せない</span></label>
         <p class="tsu__pubnote">載るのは、年代・性別・だれと来たか・来店回数・評価・感想です。本名や連絡先は出ません。選ばなかった場合は載せません。</p>
       </fieldset>
+      <p class="tsu__hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <p class="tsu__err" id="tsu-err" role="alert"></p>
       <div class="cta"><button type="submit" class="btn btn--solid">通知表を提出する</button></div>
       <ul class="rev__notes">
@@ -2089,7 +2095,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   var sheet=$('#sheet');
   function openItem(id,from){
     var li=$('.menu [data-id="'+id+'"]'); if(!li||!sheet)return;
-    $('.sheet__icon',sheet).innerHTML=$('.card__art',li).innerHTML;
+    var ic=$('.sheet__icon',sheet); ic.textContent=''; [].forEach.call($('.card__art',li).childNodes,function(n){ic.appendChild(n.cloneNode(true))});   // HTMLを文字として組み立てず、要素をそのまま複製する
     $('.sheet__name',sheet).textContent=$('.card__name',li).textContent;
     $('.sheet__text',sheet).textContent=$('.card__detail',li).textContent;
     $('.sheet__cat',sheet).textContent=li.dataset.catLabel;
@@ -2258,7 +2264,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     doc.addEventListener('click',function(ev){
       var b=ev.target.closest&&ev.target.closest('.rb__name'); if(!b)return;
       var t=doc.getElementById('rc-'+b.getAttribute('data-rc')); if(!t)return;
-      box.innerHTML=t.innerHTML; last=b; if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');
+      box.textContent=''; box.appendChild(t.content.cloneNode(true)); last=b; if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');
     });
     function close(){if(dlg.close)dlg.close(); else dlg.removeAttribute('open'); if(last)last.focus()}
     $('.rcd__close',dlg).addEventListener('click',close);
@@ -2278,6 +2284,10 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     var form=$('#tsu-form'), done=$('#tsu-done'), err=$('#tsu-err'), go=$('#rev-go'), ta=$('#rev-text'), msg=$('#rev-msg'), draft=$('#tsu-draft');
     if(!form||!done)return;
     var cfg=window.BT_REVIEW||{}; if(!cfg.action&&draft)draft.hidden=false;
+    // 送り先は Googleフォームだけ（設定が書き換えられても、ほかの場所へは送らない）
+    if(cfg.action&&!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(cfg.action))cfg={fields:{}};
+    var t0=0; form.addEventListener('input',function(){if(!t0)t0=Date.now()},{once:false});
+    var LIM={nick:12,founddetail:60,comment:800};
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var miss=null, sel=['withwho','visit','found','sawhp'], lab={withwho:'「だれと」',visit:'「来店」',found:'「何で知りましたか」',sawhp:'「ホームページを見ましたか」',taste:'「カクテルの味」',service:'「マスターの話しやすさ」',comfort:'「居心地」',entry:'「初めての入りやすさ」',price:'「料金の安心感」'};
@@ -2286,9 +2296,12 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
       if(miss){err.textContent=lab[miss[0]]+'を選んでください。'; if(miss[1]){miss[1].focus(); miss[1].scrollIntoView({block:'center'})} return}
       if(!form.querySelector('input[name=overall]:checked')){err.textContent='「総合の満足度」の星を選んでください。'; var f=form.querySelector('input[name=overall]'); if(f)f.focus(); return}
       err.textContent='';
-      if(cfg.action){
+      // 機械による自動送信らしいもの（見えない欄に入力がある・入力から3秒以内の提出）は送らない
+      var bot=(form.elements.website&&form.elements.website.value)||(t0&&Date.now()-t0<3000);
+      if(cfg.action&&!bot&&navigator.onLine===false){var nf=$('#tsu-fail'); if(nf)nf.hidden=false; err.textContent='インターネットにつながっていないようです。つながってから、もう一度「通知表を提出する」を押してください。'; return}
+      if(cfg.action&&!bot){
         try{var fd=new FormData(), d=new FormData(form), m=cfg.fields||{};
-          ['nick','age','gender','withwho','visit','found','founddetail','sawhp','taste','service','comfort','entry','price','overall','comment','publish'].forEach(function(k){var v=d.get(k)||(k==='publish'?'載せない':''); if(m[k]&&v)fd.append(m[k],v)});
+          ['nick','age','gender','withwho','visit','found','founddetail','sawhp','taste','service','comfort','entry','price','overall','comment','publish'].forEach(function(k){var v=d.get(k)||(k==='publish'?'載せない':''); v=String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim(); if(LIM[k])v=v.slice(0,LIM[k]); if(m[k]&&v)fd.append(m[k],v)});
           var bad=function(){var n=$('#tsu-fail'); if(n)n.hidden=false}; fetch(cfg.action,{method:'POST',mode:'no-cors',body:fd}).catch(bad)}catch(x){var n2=$('#tsu-fail'); if(n2)n2.hidden=false}
       }
       try{if(window.gtag)gtag('event','tsushinbo_submit')}catch(x){} form.hidden=true; done.hidden=false; done.focus(); done.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
@@ -2305,17 +2318,19 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 
   var F=window.BT_FINDER, form=$('#finder'), ans=$('.answer');
   function names(id){var li=$('.menu [data-id="'+id+'"]');return li?{name:$('.card__name',li).textContent,short:$('.card__short',li).textContent}:null}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function answer(){
     if(!form||!F)return;
     var a=(form.querySelector('[name=q1]:checked')||{}).value, b=(form.querySelector('[name=q2]:checked')||{}).value;
     if(!a||!b){return}
-    var r=F.rules[a][b], h='<h3>'+(r.ids.length?'あなたへのおすすめ':'ぴったりの一杯は、メニューにありません')+'</h3><p>'+r.why+'</p>';
-    if(r.ids.length){h+='<ul>'+r.ids.map(function(id){var m=names(id);return m?'<li><button type="button" data-open="'+id+'"><span>'+m.name+'</span><small>くわしく</small></button></li>':''}).join('')+'</ul>'}
+    var r=F.rules[a][b], h='<h3>'+(r.ids.length?'あなたへのおすすめ':'ぴったりの一杯は、メニューにありません')+'</h3><p>'+esc(r.why)+'</p>';
+    if(r.ids.length){h+='<ul>'+r.ids.map(function(id){var m=names(id);return m?'<li><button type="button" data-open="'+esc(id)+'"><span>'+esc(m.name)+'</span><small>くわしく</small></button></li>':''}).join('')+'</ul>'}
     h+='<p style="margin-top:18px"><button type="button" class="linkbtn" data-reset>選び直す</button></p>';
     ans.innerHTML=h; ans.classList.remove('is-new'); void ans.offsetWidth; ans.classList.add('is-new');
   }
   if(form){
     form.addEventListener('change',answer);
+    form.addEventListener('submit',function(e){e.preventDefault()});
     ans.addEventListener('click',function(e){
       var o=e.target.closest('[data-open]'); if(o){openItem(o.dataset.open,o);return}
       if(e.target.closest('[data-reset]')){form.reset();ans.innerHTML=ans.dataset.empty;form.querySelector('input').focus()}
