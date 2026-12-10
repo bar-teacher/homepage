@@ -1256,6 +1256,35 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 /* スマホでは、下の固定ボタンが出てから音のボタンを出す（最初の画面のボタンと重ねない） */
 @media (max-width:860px){.snd{opacity:0;pointer-events:none}.snd:has(+ .dock.is-on){opacity:1;pointer-events:auto}}
 
+/* v70 ファーストビュー：カクテルをもっと並べる（奥に小さく・ぼかして重ねる） */
+.g9,.g10,.g11,.g12,.g13,.g14,.g15,.g16{--d:.2;--dur:6.2s}
+.g9{left:60%;top:62%;width:min(4.6vw,62px);--delay:-1.7s}
+.g10{left:66%;top:8%;width:min(4.2vw,56px);--delay:-2.9s}
+.g11{left:92%;top:30%;width:min(4vw,54px);--delay:-.6s}
+.g12{left:40%;top:44%;width:min(3.6vw,48px);--delay:-3.8s}
+.g13{left:79%;top:52%;width:min(3.8vw,50px);--delay:-1.2s}
+.g14{left:55%;top:5%;width:min(3.4vw,46px);--delay:-4.4s}
+.g15{left:89%;top:74%;width:min(4.4vw,58px);--delay:-2.3s}
+.g16{left:35%;top:12%;width:min(3vw,40px);--delay:-5s}
+.g9 .float__in,.g12 .float__in,.g15 .float__in{--r0:-3deg;--r1:2deg}.g10 .float__in,.g13 .float__in,.g16 .float__in{--r0:3deg;--r1:-2deg}
+@media (max-width:860px){
+  .g9{left:3%;top:calc(74px + 29svh);width:min(14vw,7.4svh)}
+  .g10{left:auto;right:3%;top:calc(74px + 31svh);width:min(13vw,7svh)}
+  .g11{left:31%;top:calc(74px + 2svh);width:min(9vw,4.8svh)}
+  .g12{left:auto;right:30%;top:calc(74px + 1svh);width:min(8vw,4.4svh)}
+  .g13{left:31%;top:calc(74px + 33svh);width:min(8vw,4.4svh)}
+  .g14{left:auto;right:28%;top:calc(74px + 34svh);width:min(8vw,4.4svh)}
+  .g15{left:auto;right:24%;top:calc(74px + 8svh);width:min(7vw,3.8svh)}
+  .g16{left:44%;top:calc(74px + 1.5svh);width:min(5.5vw,3svh)}
+}
+@media (max-width:860px){
+  .g9,.g10,.g11,.g12,.g13,.g14,.g15,.g16{opacity:.72;filter:blur(1.2px)}
+  .g11{left:17%;top:calc(74px + 1svh)}
+  .g12{right:14%;top:calc(74px + 2.5svh)}
+  .g16{left:1%;top:calc(74px + 5svh);width:min(7vw,3.8svh)}
+}
+@media (max-width:860px){.g13{top:calc(74px + 27svh)}.g14{top:calc(74px + 30svh)}}
+
 .card__detail{display:block;font-size:13.5px;margin-top:6px}.js .card__detail{display:none}
 .hero__en{font-family:var(--latin);font-style:italic;font-size:clamp(18px,2.2vw,26px);margin:0 0 6px;letter-spacing:.04em;background:linear-gradient(100deg,var(--brass) 0 42%,#fff8e2 50%,var(--brass) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.8s ease-out calc(var(--open,0s) + 1s) 1 forwards}
 </style>
@@ -1280,6 +1309,14 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     <img class="hero__bg" src="media/counter.webp" alt="" width="1600" height="1067" fetchpriority="high">
   <i class="hero__board" aria-hidden="true" style="background-image:url(media/chalkboard.webp)"></i>
   <div class="hero__stage" aria-hidden="true"><i class="hero__glow"></i>
+    <div class="float g16 float--far"><div class="float__in"><img src="media/cut-white.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g15 float--far"><div class="float__in"><img src="media/cut-gateau.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g14 float--far"><div class="float__in"><img src="media/cut-kiwi.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g13 float--far"><div class="float__in"><img src="media/cut-jackrose.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g12 float--far"><div class="float__in"><img src="media/cut-blue.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g11 float--far"><div class="float__in"><img src="media/cut-green.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g10 float--far"><div class="float__in"><img src="media/cut-beige.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
+    <div class="float g9 float--far"><div class="float__in"><img src="media/cut-white.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
     <div class="float g8 float--far"><div class="float__in"><img src="media/cut-jackrose.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
     <div class="float g7 float--far"><div class="float__in"><img src="media/cut-white.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
     <div class="float g6 float--far"><div class="float__in"><img src="media/cut-beige.webp" alt="" decoding="async"><i class="float__shadow"></i></div></div>
@@ -2264,6 +2301,14 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     var now=Date.now(); if(last[k]&&now-last[k]<GAP[k])return; last[k]=now;
     try{var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[k]; if(rate)s.playbackRate.value=rate; g.gain.value=VOL[k]; s.connect(g); g.connect(master); s.start(ctx.currentTime+(wait||0))}catch(e){}
   }
+  // 「ドンッ」は低い音が中心でスマホのスピーカーだと高さの違いが聞き分けにくいので、木琴のような短い音を一緒に鳴らして高さを変える
+  function note(freq,wait){
+    if(!on||!ctx||document.hidden)return;
+    try{var t=ctx.currentTime+(wait||0), o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
+      o.type='triangle'; o.frequency.value=freq; o2.type='sine'; o2.frequency.value=freq*2;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.32,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+.45);
+      o.connect(g); o2.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t+.5); o2.stop(t+.5)}catch(e){}
+  }
   window.btSound=play;
   btn.addEventListener('click',function(){
     on=!on; try{localStorage.setItem('bt-sound',on?'1':'0')}catch(e){} paint();
@@ -2288,15 +2333,15 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   ['touchend','pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,wake,true)});
   // 既存の動きに合わせて鳴らす（既存のコードには手を入れず、表示の変化を見て鳴らす）
   if(!('MutationObserver' in window))return;
-  // 一杯ごとに「ドンッ」の高さを変える（ド・ミ・ソ・高いド。バブルは別の音）
-  var PITCH=[1,1.26,1.5,2];
+  // 一杯ごとに「ドンッ」の高さを変える（となり合う一杯で、低い・高いが入れ替わるようにはっきり変える。バブルは別の音）
+  var PITCH=[262,784,330,1047];   // ド（低）→ソ（高）→ミ（低）→ド（とても高い）
   [].forEach.call(document.querySelectorAll('.sitem'),function(el,idx){
     var was=el.classList.contains('is-on');
     new MutationObserver(function(){
       var now=el.classList.contains('is-on');
       if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); was=now; return}
       // 材料がグラスに入って完成する瞬間（しずくが落ちきって輪が広がるところ）に、毎回「ドンッ」
-      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static'))play('pour',.96,PITCH[idx%PITCH.length]);
+      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static')){play('pour',.96); note(PITCH[idx%PITCH.length],.96)}
       was=now;
     }).observe(el,{attributes:true,attributeFilter:['class']});
   });
