@@ -2245,7 +2245,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   var btn=document.getElementById('snd'); if(!btn)return;
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;   // 対応していない端末ではボタンを出さない
   var BASE='media/', FILES={drop:'snd-drop.mp3',pour:'snd-pour.mp3',pop:'snd-pop.mp3',clink:'snd-clink.mp3',bird:'snd-bird.mp3'};
-  var VOL={drop:.5,pour:.32,pop:.4,clink:.42,bird:.3}, GAP={drop:300,pour:2600,pop:900,clink:3000,bird:2500};
+  var VOL={drop:.5,pour:.5,pop:.4,clink:.42,bird:.9}, GAP={drop:300,pour:500,pop:900,clink:3000,bird:1200};
   var ctx=null, master=null, buf={}, loading=false, last={}, on=false;
   try{on=localStorage.getItem('bt-sound')==='1'}catch(e){}
   btn.hidden=false;
@@ -2274,16 +2274,19 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   document.addEventListener('visibilitychange',function(){if(ctx){try{document.hidden?ctx.suspend():(on&&ctx.resume())}catch(e){}}});
   // 既存の動きに合わせて鳴らす（既存のコードには手を入れず、表示の変化を見て鳴らす）
   if(!('MutationObserver' in window))return;
-  var poured={};
-  [].forEach.call(document.querySelectorAll('.sitem'),function(el,i){
+  [].forEach.call(document.querySelectorAll('.sitem'),function(el){
+    var was=el.classList.contains('is-on');
     new MutationObserver(function(){
-      if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); return}
-      if(el.classList.contains('is-on')&&!poured[i]){poured[i]=1; play('pour',.15)}   // 1杯につき1回だけ
+      var now=el.classList.contains('is-on');
+      if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); was=now; return}
+      // 材料がグラスに入って完成する瞬間（しずくが落ちきって輪が広がるところ）に、毎回「ドンッ」
+      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static'))play('pour',.96);
+      was=now;
     }).observe(el,{attributes:true,attributeFilter:['class']});
   });
   var done=document.getElementById('tsu-done');
   if(done)new MutationObserver(function(){if(!done.hidden)play('clink',.2)}).observe(done,{attributes:true,attributeFilter:['hidden']});
-  var brand=document.querySelector('.top .brand'); if(brand)brand.addEventListener('click',function(){play('bird')});
+  var brand=document.querySelector('.top .brand'); if(brand)brand.addEventListener('click',function(){if(on&&ensure()){if(buf.bird)play('bird');else{var n=0,t=setInterval(function(){if(buf.bird||++n>20){clearInterval(t);play('bird')}},100)}}});
 })();
 </script>
 </body>
