@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-40x8M1buLhxPrSCFwyQZjOBgYQw1fiGKUx/rYOTdOj4=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-KKIF9hGczF9KIa6p1gM+Dpi3KDHT61et0FIxUrx6g8I=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bar TEACHER｜大人の放課後へ。小野田駅から徒歩2分のバー（山陽小野田市）</title>
@@ -2369,7 +2369,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   function paint(){btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label',on?'音を消す（今は鳴ります）':'音を鳴らす（今は消えています）')}
   function ensure(){
     if(!ctx){try{ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination)}catch(e){ctx=null; return false}}
-    if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
+    if(ctx.state==='suspended'){try{quiet(ctx.resume())}catch(e){}}
     if(!loading){loading=true; Object.keys(FILES).forEach(function(k){
       fetch(BASE+FILES[k]).then(function(r){if(!r.ok)throw 0; return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,ng){ctx.decodeAudioData(a,ok,ng)})}).then(function(b){buf[k]=b}).catch(function(){})})}
     return true;
@@ -2396,16 +2396,19 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   // 前回「音あり」にした人は、最初に画面を触ったときに準備する（勝手には鳴らさない）
   if(on){var arm=function(){ensure(); document.removeEventListener('pointerdown',arm); document.removeEventListener('keydown',arm)}; document.addEventListener('pointerdown',arm); document.addEventListener('keydown',arm)}
   paint();
-  document.addEventListener('visibilitychange',function(){if(ctx){try{document.hidden?ctx.suspend():(on&&ctx.resume())}catch(e){}}});
+  function quiet(p){if(p&&p.catch)p.catch(function(){})}   // 失敗しても画面にエラーを出さない
+  document.addEventListener('visibilitychange',function(){if(ctx&&ctx.state!=='closed'){try{quiet(document.hidden?ctx.suspend():(on&&ctx.resume()))}catch(e){}}});
   // iPhoneのSafariは、別のアプリから戻ると音が止まったままになる（画面を触ったときにしか再開できない）。
   // 戻ってから最初に画面を触ったときに再開し、それでも止まっていれば音の準備を作り直す（読み込んだ音はそのまま使う）。
+  var waking=false;
   function wake(){
-    if(!on||!ctx||ctx.state==='running')return;
-    try{ctx.resume()}catch(e){}
+    if(!on||!ctx||ctx.state==='running'||waking)return;
+    waking=true; try{quiet(ctx.resume())}catch(e){}
     setTimeout(function(){
+      waking=false;
       if(!on||!ctx||ctx.state==='running')return;
-      try{ctx.close()}catch(e){}
-      try{ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination)}catch(e){ctx=null}
+      var old=ctx; try{quiet(old.close())}catch(e){}
+      try{ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination); quiet(ctx.resume())}catch(e){ctx=null}
     },300);
   }
   ['touchend','pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,wake,true)});
