@@ -1240,6 +1240,22 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 @media (max-width:420px){.rc__marks i{font-size:12px;height:18px;padding-bottom:1px}}
 .foot__note{font-size:12px;opacity:.7;margin-top:16px;line-height:1.8}
 
+/* v67 見出しの手書き文字はCSSで出す（HTML上の文字の重複をなくす） */
+.hero__title .hw::before{content:attr(data-c)}
+/* v67 音のボタン（最初は無音。押した人だけ鳴る） */
+.snd{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:56;display:inline-flex;align-items:center;gap:6px;height:44px;min-width:44px;padding:0 13px 0 11px;border:1px solid var(--line);border-radius:22px;background:rgba(10,21,16,.82);color:var(--ash);font-family:var(--serif);font-size:13px;letter-spacing:.1em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:color var(--t-ui),border-color var(--t-ui),opacity var(--t-show)}
+.snd[hidden]{display:none}
+.snd:hover{border-color:var(--brass-dim)}
+.snd:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.snd .snd__w{display:none}
+.snd[aria-pressed="true"]{color:var(--brass);border-color:var(--brass-dim)}
+.snd[aria-pressed="true"] .snd__w{display:inline}
+.snd[aria-pressed="true"] .snd__x{display:none}
+.js:not(.opened) .snd{opacity:0;pointer-events:none}
+@media (max-width:860px){.snd{bottom:calc(74px + env(safe-area-inset-bottom));right:10px}}
+/* スマホでは、下の固定ボタンが出てから音のボタンを出す（最初の画面のボタンと重ねない） */
+@media (max-width:860px){.snd{opacity:0;pointer-events:none}.snd:has(+ .dock.is-on){opacity:1;pointer-events:auto}}
+
 .card__detail{display:block;font-size:13.5px;margin-top:6px}.js .card__detail{display:none}
 .hero__en{font-family:var(--latin);font-style:italic;font-size:clamp(18px,2.2vw,26px);margin:0 0 6px;letter-spacing:.04em;background:linear-gradient(100deg,var(--brass) 0 42%,#fff8e2 50%,var(--brass) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.8s ease-out calc(var(--open,0s) + 1s) 1 forwards}
 </style>
@@ -1276,7 +1292,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   </div>
   <div class="hero__copy">
     <p class="hero__en hero__yo">ようこそ、</p>
-    <h1 class="hero__title" id="h1" aria-label="大人の放課後へ。"><span class="c" style="--i:0" aria-hidden="true"><span class="hw">大</span><span class="ch">大</span></span><span class="c" style="--i:1" aria-hidden="true"><span class="hw">人</span><span class="ch">人</span></span><span class="c" style="--i:2" aria-hidden="true"><span class="hw">の</span><span class="ch">の</span></span><span class="c" style="--i:3" aria-hidden="true"><span class="hw">放</span><span class="ch">放</span></span><span class="c" style="--i:4" aria-hidden="true"><span class="hw">課</span><span class="ch">課</span></span><span class="c" style="--i:5" aria-hidden="true"><span class="hw">後</span><span class="ch">後</span></span><span class="c" style="--i:6" aria-hidden="true"><span class="hw">へ</span><span class="ch">へ</span></span><span class="c" style="--i:7" aria-hidden="true"><span class="hw">。</span><span class="ch">。</span></span></h1>
+    <h1 class="hero__title" id="h1" aria-label="大人の放課後へ。"><span class="c" style="--i:0" aria-hidden="true"><span class="hw" data-c="大"></span><span class="ch">大</span></span><span class="c" style="--i:1" aria-hidden="true"><span class="hw" data-c="人"></span><span class="ch">人</span></span><span class="c" style="--i:2" aria-hidden="true"><span class="hw" data-c="の"></span><span class="ch">の</span></span><span class="c" style="--i:3" aria-hidden="true"><span class="hw" data-c="放"></span><span class="ch">放</span></span><span class="c" style="--i:4" aria-hidden="true"><span class="hw" data-c="課"></span><span class="ch">課</span></span><span class="c" style="--i:5" aria-hidden="true"><span class="hw" data-c="後"></span><span class="ch">後</span></span><span class="c" style="--i:6" aria-hidden="true"><span class="hw" data-c="へ"></span><span class="ch">へ</span></span><span class="c" style="--i:7" aria-hidden="true"><span class="hw" data-c="。"></span><span class="ch">。</span></span></h1>
     <p class="hero__lead">小野田駅から徒歩2分。元・小学校の先生がつくる、スイーツカクテルのバーです。</p>
     <ul class="hero__facts"><li>おひとり様歓迎</li><li>はじめてのバーに</li><li>飲めなくても歓迎</li><li>全席禁煙</li><li>20:00〜翌1:00（火曜日定休）</li><li><a href="#report">Googleの口コミ 4.6（15件）</a></li></ul>
     <div class="cta"><a class="btn btn--solid" href="#menu">メニューを見る</a><a class="btn" href="#access">行き方・予約</a></div>
@@ -1692,6 +1708,10 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   <p class="foot__note">このサイトは、読まれ方を知って直していくために、Googleアナリティクスを使っています。お名前など、個人が分かる情報は集めていません。</p>
   <p style="margin-top:16px">お酒は20歳になってから。飲酒運転は法律で禁止されています。お車を運転される方は、ノンアルコールのドリンクをどうぞ。</p>
 </div></footer>
+<button type="button" class="snd" id="snd" aria-pressed="false" aria-label="音を鳴らす（今は消えています）" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path class="snd__w" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.9a7.3 7.3 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="snd__x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  <span class="snd__t">音</span>
+</button>
 <nav class="dock" aria-label="予約とアクセス">
   <a href="https://www.instagram.com/bar_teacher_crossing/" rel="noopener">DMで予約</a><a href="tel:05030007978">電話</a><a href="https://www.google.com/maps/search/?api=1&query=Bar+TEACHER+%E5%B1%B1%E9%99%BD%E5%B0%8F%E9%87%8E%E7%94%B0%E5%B8%82%E6%97%A5%E3%81%AE%E5%87%BA3-8-24" rel="noopener">地図</a>
 </nav>
@@ -2217,6 +2237,53 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     else if(/^#nisshi/.test(h))n='nisshi_open';
     if(n)try{gtag('event',n,{place:place(a),transport_type:'beacon'})}catch(x){}
   },true);
+})();
+
+/* v67 音の演出（21番目）。最初は無音。右下のボタンを押した人だけに鳴る。
+   音のファイルが無い・読めない・再生できないときは、何も鳴らさずにそのまま動く。 */
+(function(){
+  var btn=document.getElementById('snd'); if(!btn)return;
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;   // 対応していない端末ではボタンを出さない
+  var BASE='media/', FILES={drop:'snd-drop.mp3',pour:'snd-pour.mp3',pop:'snd-pop.mp3',clink:'snd-clink.mp3',bird:'snd-bird.mp3'};
+  var VOL={drop:.5,pour:.32,pop:.4,clink:.42,bird:.3}, GAP={drop:300,pour:2600,pop:900,clink:3000,bird:2500};
+  var ctx=null, master=null, buf={}, loading=false, last={}, on=false;
+  try{on=localStorage.getItem('bt-sound')==='1'}catch(e){}
+  btn.hidden=false;
+  function paint(){btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label',on?'音を消す（今は鳴ります）':'音を鳴らす（今は消えています）')}
+  function ensure(){
+    if(!ctx){try{ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination)}catch(e){ctx=null; return false}}
+    if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
+    if(!loading){loading=true; Object.keys(FILES).forEach(function(k){
+      fetch(BASE+FILES[k]).then(function(r){if(!r.ok)throw 0; return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,ng){ctx.decodeAudioData(a,ok,ng)})}).then(function(b){buf[k]=b}).catch(function(){})})}
+    return true;
+  }
+  function play(k,wait){
+    if(!on||!ctx||!buf[k]||document.hidden)return;
+    var now=Date.now(); if(last[k]&&now-last[k]<GAP[k])return; last[k]=now;
+    try{var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[k]; g.gain.value=VOL[k]; s.connect(g); g.connect(master); s.start(ctx.currentTime+(wait||0))}catch(e){}
+  }
+  window.btSound=play;
+  btn.addEventListener('click',function(){
+    on=!on; try{localStorage.setItem('bt-sound',on?'1':'0')}catch(e){} paint();
+    try{if(window.gtag)gtag('event',on?'sound_on':'sound_off')}catch(e){}
+    if(on&&ensure()){var n=0, t=setInterval(function(){if(buf.drop||++n>30){clearInterval(t); play('drop')}},100)}
+  });
+  // 前回「音あり」にした人は、最初に画面を触ったときに準備する（勝手には鳴らさない）
+  if(on){var arm=function(){ensure(); document.removeEventListener('pointerdown',arm); document.removeEventListener('keydown',arm)}; document.addEventListener('pointerdown',arm); document.addEventListener('keydown',arm)}
+  paint();
+  document.addEventListener('visibilitychange',function(){if(ctx){try{document.hidden?ctx.suspend():(on&&ctx.resume())}catch(e){}}});
+  // 既存の動きに合わせて鳴らす（既存のコードには手を入れず、表示の変化を見て鳴らす）
+  if(!('MutationObserver' in window))return;
+  var poured={};
+  [].forEach.call(document.querySelectorAll('.sitem'),function(el,i){
+    new MutationObserver(function(){
+      if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); return}
+      if(el.classList.contains('is-on')&&!poured[i]){poured[i]=1; play('pour',.15)}   // 1杯につき1回だけ
+    }).observe(el,{attributes:true,attributeFilter:['class']});
+  });
+  var done=document.getElementById('tsu-done');
+  if(done)new MutationObserver(function(){if(!done.hidden)play('clink',.2)}).observe(done,{attributes:true,attributeFilter:['hidden']});
+  var brand=document.querySelector('.top .brand'); if(brand)brand.addEventListener('click',function(){play('bird')});
 })();
 </script>
 </body>
