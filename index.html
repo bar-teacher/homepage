@@ -1905,6 +1905,8 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   function storyStep(){
     if(!story||!panels.length)return;
     var r=story.getBoundingClientRect(), vh=window.innerHeight;
+    // 名物の場面から外へ出たら、最初の状態に戻す（次に入ってきたとき、どちらから来ても材料がグラスに入る演出をもう一度）
+    if(cur!==-1&&(r.top>vh*.55||r.bottom<vh*.25)){cur=-1; simgs.forEach(function(m){m.classList.remove('is-on','is-static')}); sdecos.forEach(function(m){m.classList.remove('is-on')}); bubbleStop()}
     if(r.bottom<0||r.top>vh)return;
     var narrow=window.innerWidth<=860, target=vh*(narrow?.78:.5), best=0, bd=1e9;
     panels.forEach(function(p,i){var q=(p.classList.contains('panel--seq')&&seqOn?p.firstElementChild:p).getBoundingClientRect(), d=Math.abs((q.top+q.bottom)/2-target); if(d<bd){bd=d;best=i}});
@@ -2257,10 +2259,10 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
       fetch(BASE+FILES[k]).then(function(r){if(!r.ok)throw 0; return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,ng){ctx.decodeAudioData(a,ok,ng)})}).then(function(b){buf[k]=b}).catch(function(){})})}
     return true;
   }
-  function play(k,wait){
+  function play(k,wait,rate){
     if(!on||!ctx||!buf[k]||document.hidden)return;
     var now=Date.now(); if(last[k]&&now-last[k]<GAP[k])return; last[k]=now;
-    try{var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[k]; g.gain.value=VOL[k]; s.connect(g); g.connect(master); s.start(ctx.currentTime+(wait||0))}catch(e){}
+    try{var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[k]; if(rate)s.playbackRate.value=rate; g.gain.value=VOL[k]; s.connect(g); g.connect(master); s.start(ctx.currentTime+(wait||0))}catch(e){}
   }
   window.btSound=play;
   btn.addEventListener('click',function(){
@@ -2272,15 +2274,29 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   if(on){var arm=function(){ensure(); document.removeEventListener('pointerdown',arm); document.removeEventListener('keydown',arm)}; document.addEventListener('pointerdown',arm); document.addEventListener('keydown',arm)}
   paint();
   document.addEventListener('visibilitychange',function(){if(ctx){try{document.hidden?ctx.suspend():(on&&ctx.resume())}catch(e){}}});
+  // iPhoneのSafariは、別のアプリから戻ると音が止まったままになる（画面を触ったときにしか再開できない）。
+  // 戻ってから最初に画面を触ったときに再開し、それでも止まっていれば音の準備を作り直す（読み込んだ音はそのまま使う）。
+  function wake(){
+    if(!on||!ctx||ctx.state==='running')return;
+    try{ctx.resume()}catch(e){}
+    setTimeout(function(){
+      if(!on||!ctx||ctx.state==='running')return;
+      try{ctx.close()}catch(e){}
+      try{ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination)}catch(e){ctx=null}
+    },300);
+  }
+  ['touchend','pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,wake,true)});
   // 既存の動きに合わせて鳴らす（既存のコードには手を入れず、表示の変化を見て鳴らす）
   if(!('MutationObserver' in window))return;
-  [].forEach.call(document.querySelectorAll('.sitem'),function(el){
+  // 一杯ごとに「ドンッ」の高さを変える（ド・ミ・ソ・高いド。バブルは別の音）
+  var PITCH=[1,1.26,1.5,2];
+  [].forEach.call(document.querySelectorAll('.sitem'),function(el,idx){
     var was=el.classList.contains('is-on');
     new MutationObserver(function(){
       var now=el.classList.contains('is-on');
       if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); was=now; return}
       // 材料がグラスに入って完成する瞬間（しずくが落ちきって輪が広がるところ）に、毎回「ドンッ」
-      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static'))play('pour',.96);
+      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static'))play('pour',.96,PITCH[idx%PITCH.length]);
       was=now;
     }).observe(el,{attributes:true,attributeFilter:['class']});
   });
