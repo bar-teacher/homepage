@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>カードを読み取ってくださった方へ｜Bar TEACHER</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1510">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TWR5FD67"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--board:#0D2D16;--night:#0A1510;--brass:#E7D09B;--brass-dim:#B9A574;--chalk:#F2EAD8;--ash:#BDB6A3;--line:rgba(231,208,155,.22);
+--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--latin:"Cormorant Garamond","Shippori Mincho",serif}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--chalk);font-family:var(--sans);font-size:16px;line-height:1.8;letter-spacing:.02em;-webkit-font-smoothing:antialiased;
+background:radial-gradient(120% 70% at 50% 0%,#12301c 0%,var(--night) 62%)}
+.wrap{max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom))}
+.head{text-align:center;padding:6px 0 22px;border-bottom:1px solid var(--line)}
+.head img{width:74px;height:auto;display:block;margin:0 auto 10px}
+.brand{font-family:var(--latin);font-weight:600;font-size:26px;letter-spacing:.16em;color:var(--brass);margin:0}
+h1{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.6;letter-spacing:.06em;margin:26px 0 6px}
+.lead{color:var(--ash);font-size:14px;margin:0 0 22px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px 18px;min-height:72px;border:1px solid var(--line);border-radius:4px;background:rgba(13,45,22,.55);color:var(--chalk);text-decoration:none;transition:border-color .18s,background .18s}
+.list a:hover{border-color:var(--brass-dim);background:rgba(13,45,22,.85)}
+.list a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.list b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.05em;color:var(--brass)}
+.list span{display:block;font-size:13px;color:var(--ash);line-height:1.6}
+.list i{font-style:normal;font-family:var(--serif);color:var(--brass-dim);font-size:13px;white-space:nowrap}
+.list .main{background:var(--brass);border-color:var(--brass)}
+.list .main b{color:#12261a}.list .main span{color:#2b3a2f}.list .main i{color:#2b3a2f}
+.info{margin:30px 0 0;padding:20px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--ash)}
+.info dl{display:grid;grid-template-columns:5.2em 1fr;gap:6px 12px;margin:0}
+.info dt{color:var(--brass-dim);font-family:var(--serif)}
+.info dd{margin:0;color:var(--chalk)}
+.info a{color:var(--chalk)}
+.foot{margin:26px 0 0;font-size:12px;color:var(--ash);line-height:1.8}
+.foot a{color:var(--brass)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <img src="media/logo.webp" alt="Bar TEACHERのロゴ。グラスのふちにとまる小鳥" width="120" height="157">
+    <p class="brand">Bar TEACHER</p>
+  </header>
+  <h1>カードを読み取ってくださって、<br>ありがとうございます。</h1>
+  <p class="lead">見たいものを選んでください。</p>
+  <ul class="list">
+    <li><a class="main" data-ev="card_tsukeru" href="./#tsukeru"><div><b>通知表をつける</b><span>Bar TEACHERを5段階で採点してください。1分ほどで終わります。</span></div><i>ひらく</i></a></li>
+    <li><a data-ev="card_google_review" href="https://search.google.com/local/writereview?placeid=ChIJS495RIiDQzURxW657s-mLkg" rel="noopener"><div><b>Googleの口コミを書く</b><span>Googleマップに、ひとこと残せます。</span></div><i>Googleへ</i></a></li>
+    <li><a data-ev="card_instagram" href="https://www.instagram.com/bar_teacher_crossing/" rel="noopener"><div><b>Instagramを見る</b><span>@bar_teacher_crossing　DMでご予約もできます。</span></div><i>Instagramへ</i></a></li>
+    <li><a data-ev="card_menu" href="./#menu"><div><b>メニューと料金を見る</b><span>名物のスイーツカクテルと、料金のしくみ。</span></div><i>ひらく</i></a></li>
+    <li><a data-ev="card_home" href="./"><div><b>ホームページを見る</b><span>お店のこと、はじめての方へのご案内。</span></div><i>ひらく</i></a></li>
+  </ul>
+  <section class="info" aria-label="お店の情報">
+    <dl>
+      <dt>営業時間</dt><dd>20:00〜翌1:00（火曜日定休）</dd>
+      <dt>場所</dt><dd>山口県山陽小野田市日の出3丁目8-24 2F<br>JR小野田駅から徒歩2分　<a data-ev="card_map" href="https://www.google.com/maps/search/?api=1&query=Bar+TEACHER+%E5%B1%B1%E9%99%BD%E5%B0%8F%E9%87%8E%E7%94%B0%E5%B8%82%E6%97%A5%E3%81%AE%E5%87%BA3-8-24" rel="noopener">地図をひらく</a></dd>
+      <dt>電話</dt><dd><a data-ev="card_tel" href="tel:05030007978">050-3000-7978</a></dd>
+    </dl>
+  </section>
+  <p class="foot">お酒は20歳になってから。飲酒運転は法律で禁止されています。<br>このページは、読まれ方を知って直していくために、Googleアナリティクスを使っています。お名前など、個人が分かる情報は集めていません。</p>
+</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ev]');if(!a)return;try{gtag('event',a.getAttribute('data-ev'),{place:'card',transport_type:'beacon'})}catch(x){}},true);
+</script>
+</body>
+</html>
