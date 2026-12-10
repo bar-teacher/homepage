@@ -7,6 +7,12 @@
 <meta name="claude:search" content="Bar TEACHER（山陽小野田市のバー）の公式ホームページの確認用ページ。幕が開く演出のあと、名物の飲むスイーツやバブルカクテル、メニューと料金、席、よくある質問、アクセスを縦にスクロールして見る。深緑の黒板と金色を基調にした、動きのある店舗サイト。">
 <meta name="description" content="山口県山陽小野田市、JR小野田駅から徒歩2分のバー「Bar TEACHER」。元・小学校の先生がマスター。名物は飲むガトーショコラなどのスイーツカクテルと原木の生ハム。おひとり様、バーが初めての方、お酒が飲めない方も歓迎。20:00〜翌1:00、火曜定休、全席禁煙。">
 <meta name="robots" content="noindex">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TWR5FD67"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <script>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(sessionStorage.getItem('bt-noren')==='1')return;if(/^#(tsukeru|tsushinbo|nisshi(-\d+)?)$/.test(location.hash))return;d.classList.add('pre-noren');setTimeout(function(){d.classList.remove('pre-noren')},4000)}catch(e){}})()</script>
 <style>html.pre-noren{background:#0b1f15}html.pre-noren body{visibility:hidden}</style>
 <meta name="theme-color" content="#0A1510">
@@ -1231,6 +1237,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 /* v65 通知表の○の数字を中央に（数字の高さをそろえる） */
 .rc__marks i{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-size:13px;height:20px;padding-bottom:1px}
 @media (max-width:420px){.rc__marks i{font-size:12px;height:18px;padding-bottom:1px}}
+.foot__note{font-size:12px;opacity:.7;margin-top:16px;line-height:1.8}
 
 .card__detail{display:block;font-size:13.5px;margin-top:6px}.js .card__detail{display:none}
 .hero__en{font-family:var(--latin);font-style:italic;font-size:clamp(18px,2.2vw,26px);margin:0 0 6px;letter-spacing:.04em;background:linear-gradient(100deg,var(--brass) 0 42%,#fff8e2 50%,var(--brass) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.8s ease-out calc(var(--open,0s) + 1s) 1 forwards}
@@ -1681,6 +1688,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   <div class="foot__close">続きは、カウンターで。</div>
   <p>Bar TEACHER｜山口県山陽小野田市日の出3丁目8-24 2F｜<a href="tel:05030007978">050-3000-7978</a></p>
   <p><a href="https://www.instagram.com/bar_teacher_crossing/" rel="noopener">Instagram @bar_teacher_crossing</a></p>
+  <p class="foot__note">このサイトは、読まれ方を知って直していくために、Googleアナリティクスを使っています。お名前など、個人が分かる情報は集めていません。</p>
   <p style="margin-top:16px">お酒は20歳になってから。飲酒運転は法律で禁止されています。お車を運転される方は、ノンアルコールのドリンクをどうぞ。</p>
 </div></footer>
 <nav class="dock" aria-label="予約とアクセス">
@@ -2160,7 +2168,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
           ['nick','age','gender','withwho','visit','found','founddetail','sawhp','taste','service','comfort','entry','price','overall','comment','publish'].forEach(function(k){var v=d.get(k)||(k==='publish'?'載せない':''); if(m[k]&&v)fd.append(m[k],v)});
           var bad=function(){var n=$('#tsu-fail'); if(n)n.hidden=false}; fetch(cfg.action,{method:'POST',mode:'no-cors',body:fd}).catch(bad)}catch(x){var n2=$('#tsu-fail'); if(n2)n2.hidden=false}
       }
-      form.hidden=true; done.hidden=false; done.focus(); done.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+      try{if(window.gtag)gtag('event','tsushinbo_submit')}catch(x){} form.hidden=true; done.hidden=false; done.focus(); done.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
     });
     if(go)go.addEventListener('click',function(){
       var t=(ta.value||'').trim(), ok=false;
@@ -2190,6 +2198,24 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
       if(e.target.closest('[data-reset]')){form.reset();ans.innerHTML=ans.dataset.empty;form.querySelector('input').focus()}
     });
   }
+})();
+
+/* v66 押されたボタンを数える（Googleアナリティクスがある本番だけ動く） */
+(function(){
+  if(typeof window.gtag!=='function')return;
+  function place(a){return a.closest('.dock')?'dock':a.closest('.navsheet')?'menu':a.closest('footer')?'footer':(a.closest('section[id]')||{}).id||'page'}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href]'); if(!a)return;
+    var h=a.getAttribute('href')||'', n='';
+    if(h.indexOf('instagram.com')>-1)n='dm_reserve_click';
+    else if(h.indexOf('tel:')===0)n='tel_click';
+    else if(h.indexOf('google.com/maps')>-1||h.indexOf('maps.app')>-1)n='map_click';
+    else if(h.indexOf('writereview')>-1)n='google_review_click';
+    else if(h==='#tsukeru')n='tsukeru_open';
+    else if(h==='#tsushinbo')n='tsushinbo_open';
+    else if(/^#nisshi/.test(h))n='nisshi_open';
+    if(n)try{gtag('event',n,{place:place(a),transport_type:'beacon'})}catch(x){}
+  },true);
 })();
 </script>
 </body>
