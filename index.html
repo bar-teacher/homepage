@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-KKIF9hGczF9KIa6p1gM+Dpi3KDHT61et0FIxUrx6g8I=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' 'sha256-oLUdGL44He8L65qgXj5puaUcN9q12EtFZXVSnjoPjeQ=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bar TEACHER｜大人の放課後へ。小野田駅から徒歩2分のバー（山陽小野田市）</title>
@@ -2288,6 +2288,10 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
     var cfg=window.BT_REVIEW||{}; if(!cfg.action&&draft)draft.hidden=false;
     // 送り先は Googleフォームだけ（設定が書き換えられても、ほかの場所へは送らない）
     if(cfg.action&&!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(cfg.action))cfg={fields:{}};
+    // 新しい受け口（Google Apps Script）。設定されていれば、こちらを使い、保存できたときだけお礼の画面を出す
+    if(cfg.endpoint&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.endpoint))cfg.endpoint='';
+    if(cfg.endpoint&&draft)draft.hidden=true;
+    var tOpen=Date.now(), sending=false;
     var t0=0; form.addEventListener('input',function(){if(!t0)t0=Date.now()},{once:false});
     var LIM={nick:12,founddetail:60,comment:800};
     form.addEventListener('submit',function(e){
@@ -2301,6 +2305,23 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
       // 機械による自動送信らしいもの（見えない欄に入力がある・入力から3秒以内の提出）は送らない
       var bot=(form.elements.website&&form.elements.website.value)||(t0&&Date.now()-t0<3000);
       if(cfg.action&&!bot&&navigator.onLine===false){var nf=$('#tsu-fail'); if(nf)nf.hidden=false; err.textContent='インターネットにつながっていないようです。つながってから、もう一度「通知表を提出する」を押してください。'; return}
+      var finish=function(){try{if(window.gtag)gtag('event','tsushinbo_submit')}catch(x){} form.hidden=true; done.hidden=false; done.focus(); done.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
+      if(cfg.endpoint){
+        if(sending)return; if(bot){finish();return}
+        var body={started:t0||tOpen, website:''}, dd=new FormData(form);
+        ['nick','age','gender','withwho','visit','found','founddetail','sawhp','taste','service','comfort','entry','price','overall','comment','publish'].forEach(function(k){var v=String(dd.get(k)||'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim(); if(LIM[k])v=v.slice(0,LIM[k]); body[k]=v});
+        var sb=form.querySelector('button[type=submit]'), sbt=sb?sb.textContent:''; sending=true; if(sb){sb.disabled=true; sb.textContent='送信しています…'}
+        var MSG={busy:'いま送信が混み合っています。少し時間をおいて、もう一度「通知表を提出する」を押してください。',duplicate:'同じ内容の通知表が、すでに届いています。ありがとうございます。'};
+        var ctl=('AbortController' in window)?new AbortController():null, tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
+        fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined,credentials:'omit',referrerPolicy:'no-referrer'})
+          .then(function(r){return r.json()})
+          .then(function(j){clearTimeout(tm); sending=false; if(sb){sb.disabled=false; sb.textContent=sbt}
+            if(j&&j.ok){finish();return}
+            if(j&&j.code==='duplicate'){finish();return}
+            err.textContent=(j&&MSG[j.code])||'送信できませんでした。お手数ですが、少し時間をおいてもう一度お試しください。'; var nf=$('#tsu-fail'); if(nf&&!(j&&MSG[j.code]))nf.hidden=false})
+          .catch(function(){clearTimeout(tm); sending=false; if(sb){sb.disabled=false; sb.textContent=sbt} err.textContent='送信できませんでした。インターネットの接続を確かめて、もう一度お試しください。'; var nf=$('#tsu-fail'); if(nf)nf.hidden=false});
+        return;
+      }
       if(cfg.action&&!bot){
         try{var fd=new FormData(), d=new FormData(form), m=cfg.fields||{};
           ['nick','age','gender','withwho','visit','found','founddetail','sawhp','taste','service','comfort','entry','price','overall','comment','publish'].forEach(function(k){var v=d.get(k)||(k==='publish'?'載せない':''); v=String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim(); if(LIM[k])v=v.slice(0,LIM[k]); if(m[k]&&v)fd.append(m[k],v)});
@@ -2363,8 +2384,8 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 (function(){
   var btn=document.getElementById('snd'); if(!btn)return;
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;   // 対応していない端末ではボタンを出さない
-  var BASE='media/', FILES={drop:'snd-drop.mp3',pour:'snd-pour.mp3',pop:'snd-pop.mp3',clink:'snd-clink.mp3',bird:'snd-bird.mp3'};
-  var VOL={drop:.5,pour:.5,pop:.4,clink:.42,bird:.9}, GAP={drop:300,pour:500,pop:900,clink:3000,bird:1200};
+  var BASE='media/', FILES={drop:'snd-ice1.mp3',ice2:'snd-ice2.mp3',tink:'snd-tink.mp3',pop:'snd-pop2.mp3',clink:'snd-clink2.mp3',hit:'snd-hit.mp3',bird:'snd-bird.mp3'};   // 音はMixkit（商用無料・表記不要）と効果音ラボ。2026-12-11 オーナーが場面ごとに選んだもの
+  var VOL={drop:.5,ice2:.5,tink:.45,pop:.45,clink:.5,hit:.2,bird:.9}, GAP={drop:300,ice2:300,tink:300,pop:900,clink:3000,hit:300,bird:1200};
   var ctx=null, master=null, buf={}, loading=false, last={}, on=false;
   try{on=localStorage.getItem('bt-sound')==='1'}catch(e){}
   btn.hidden=false;
@@ -2417,14 +2438,15 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   // 既存の動きに合わせて鳴らす（既存のコードには手を入れず、表示の変化を見て鳴らす）
   if(!('MutationObserver' in window))return;
   // 一杯ごとに「ドンッ」の高さを変える（となり合う一杯で、低い・高いが入れ替わるようにはっきり変える。バブルは別の音）
-  var PITCH=[262,784,330,1047];   // ド（低）→ソ（高）→ミ（低）→ド（とても高い）
+  // 一杯ごとの音と高さ（ガトーショコラ・モンブラン・ショートケーキ・キウイの順。となり合う一杯で低い・高いが入れ替わる）
+  var DRINK=[['hit',.26],['hit',.36],['hit',.31],['hit',.41]];   // 2026-12-11 オーナー決定：氷が当たる瞬間だけ・低い音程・小さめ（ガトー/モンブラン/ショートケーキ/キウイ）
   [].forEach.call(document.querySelectorAll('.sitem'),function(el,idx){
     var was=el.classList.contains('is-on');
     new MutationObserver(function(){
       var now=el.classList.contains('is-on');
       if(el.classList.contains('is-bubble')){if(el.classList.contains('is-popped'))play('pop'); was=now; return}
       // 材料がグラスに入って完成する瞬間（しずくが落ちきって輪が広がるところ）に、毎回「ドンッ」
-      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static')){play('pour',.96); note(PITCH[idx%PITCH.length],.96)}
+      if(now&&!was&&el.classList.contains('has-drop')&&!el.classList.contains('is-static')){var dk=DRINK[idx%DRINK.length]; play(dk[0],.96,dk[1])}
       was=now;
     }).observe(el,{attributes:true,attributeFilter:['class']});
   });
