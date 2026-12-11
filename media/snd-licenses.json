@@ -1,7 +1,117 @@
 [
- {"file":"pour.mp3","use":"名物のカクテルが切り替わるとき（1杯につき1回）","source":"Pixabay","original":"oxidvideos-pouring-juice-in-a-cup-478454.mp3","author":"oxidvideos","license":"Pixabay Content License","credit":"不要","modify":"可","edit":"0.25秒から2.3秒を切り出し、音量をそろえた"},
- {"file":"clink.mp3","use":"通知表を送り終えたとき","source":"Pixabay","original":"freesound_community-clink-glasses-72170.mp3","author":"freesound_community","license":"Pixabay Content License","credit":"不要","modify":"可","edit":"0.95秒から1.6秒を切り出し、音量をそろえた"},
- {"file":"bird.mp3","use":"左上のロゴを押したとき","source":"効果音ラボ","original":"オオルリのさえずり1.mp3","author":"効果音ラボ","license":"効果音ラボ 利用規約（商用無料）","credit":"不要","modify":"可（改変物の再配布は不可）","edit":"最初の1.5秒を切り出し、音量をそろえた"},
- {"file":"pop.mp3","use":"泡がはじけるとき","source":"効果音ラボ","original":"水滴2.mp3","author":"効果音ラボ","license":"効果音ラボ 利用規約（商用無料）","credit":"不要","modify":"可（改変物の再配布は不可）","edit":"音量を上げた"},
- {"file":"drop.mp3","use":"音のボタンを「あり」にしたとき","source":"効果音ラボ","original":"水滴3.mp3","author":"効果音ラボ","license":"効果音ラボ 利用規約（商用無料）","credit":"不要","modify":"可（改変物の再配布は不可）","edit":"最初の0.7秒を切り出し、音量を上げた"}
+ {
+  "file": "pour.mp3",
+  "use": "名物のカクテルが切り替わるとき（1杯につき1回）",
+  "source": "Pixabay",
+  "original": "oxidvideos-pouring-juice-in-a-cup-478454.mp3",
+  "author": "oxidvideos",
+  "license": "Pixabay Content License",
+  "credit": "不要",
+  "modify": "可",
+  "edit": "0.25秒から2.3秒を切り出し、音量をそろえた"
+ },
+ {
+  "file": "clink.mp3",
+  "use": "通知表を送り終えたとき",
+  "source": "Pixabay",
+  "original": "freesound_community-clink-glasses-72170.mp3",
+  "author": "freesound_community",
+  "license": "Pixabay Content License",
+  "credit": "不要",
+  "modify": "可",
+  "edit": "0.95秒から1.6秒を切り出し、音量をそろえた"
+ },
+ {
+  "file": "bird.mp3",
+  "use": "左上のロゴを押したとき",
+  "source": "効果音ラボ",
+  "original": "オオルリのさえずり1.mp3",
+  "author": "効果音ラボ",
+  "license": "効果音ラボ 利用規約（商用無料）",
+  "credit": "不要",
+  "modify": "可（改変物の再配布は不可）",
+  "edit": "最初の1.5秒を切り出し、音量をそろえた"
+ },
+ {
+  "file": "pop.mp3",
+  "use": "泡がはじけるとき",
+  "source": "効果音ラボ",
+  "original": "水滴2.mp3",
+  "author": "効果音ラボ",
+  "license": "効果音ラボ 利用規約（商用無料）",
+  "credit": "不要",
+  "modify": "可（改変物の再配布は不可）",
+  "edit": "音量を上げた"
+ },
+ {
+  "file": "drop.mp3",
+  "use": "音のボタンを「あり」にしたとき",
+  "source": "効果音ラボ",
+  "original": "水滴3.mp3",
+  "author": "効果音ラボ",
+  "license": "効果音ラボ 利用規約（商用無料）",
+  "credit": "不要",
+  "modify": "可（改変物の再配布は不可）",
+  "edit": "最初の0.7秒を切り出し、音量を上げた"
+ },
+ {
+  "file": "snd-ice1.mp3",
+  "use": "音をオンにした合図／ガトーショコラ・ショートケーキが完成したとき（高さを変えて再生）",
+  "original": "mixkit-dropping-ice-into-a-glass-2834.wav",
+  "edit": "0〜0.42秒を切り出し、終わりをフェード、音量をそろえた",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ },
+ {
+  "file": "snd-ice2.mp3",
+  "use": "生キウイが完成したとき（高めに再生）",
+  "original": "mixkit-dropping-ice-into-a-glass-2834.wav",
+  "edit": "0.30〜0.95秒を切り出し、終わりをフェード、音量をそろえた",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ },
+ {
+  "file": "snd-tink.mp3",
+  "use": "飲むモンブランが完成したとき（高めに再生）",
+  "original": "mixkit-glass-hitting-a-metal-2183.wav",
+  "edit": "0〜0.45秒を切り出し、終わりをフェード、音量をそろえた",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ },
+ {
+  "file": "snd-pop2.mp3",
+  "use": "バブルカクテルの泡が割れるとき",
+  "original": "mixkit-water-bubble-1317.wav",
+  "edit": "0〜0.32秒を切り出し、音量をそろえた",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ },
+ {
+  "file": "snd-clink2.mp3",
+  "use": "通知表を送り終えたとき",
+  "original": "mixkit-a-couple-of-glasses-clink-154.wav",
+  "edit": "0〜0.7秒を切り出し、終わりをフェード、音量をそろえた",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ },
+ {
+  "file": "snd-hit.mp3",
+  "use": "名物4杯で材料がグラスに落ちるとき（音程を変えて4種類）",
+  "original": "mixkit-dropping-ice-into-a-glass-2834.wav",
+  "edit": "snd-ice2の当たる瞬間（約0.055秒）だけを切り出し。ページで音程を下げ、音量を小さくして再生",
+  "source": "Mixkit",
+  "license": "Mixkit Sound Effects Free License（商用可）",
+  "credit": "不要",
+  "modify": "可"
+ }
 ]
