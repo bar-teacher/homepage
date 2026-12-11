@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' 'sha256-oLUdGL44He8L65qgXj5puaUcN9q12EtFZXVSnjoPjeQ=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IANXXHIG/RUcKQ0NeGstQ4uYkOtEI2RJofpqaIKk6Ew=' 'sha256-QV2zwyS4xNJr/r3855fe46cP8E/N2GSdMTjfwpyoKlw=' 'sha256-dDi0GIJa789aMunAYvNbbU2YeHAjO5vE+wleVzZE6yQ=' 'sha256-jYHg7tXSuuVUqjy+JeRT8vyG97+Spkw5IFHdQEBbmrw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bar TEACHER｜大人の放課後へ。小野田駅から徒歩2分のバー（山陽小野田市）</title>
@@ -2384,8 +2384,8 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
 (function(){
   var btn=document.getElementById('snd'); if(!btn)return;
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;   // 対応していない端末ではボタンを出さない
-  var BASE='media/', FILES={drop:'snd-ice1.mp3',ice2:'snd-ice2.mp3',tink:'snd-tink.mp3',pop:'snd-pop2.mp3',clink:'snd-clink2.mp3',hit:'snd-hit.mp3',bird:'snd-bird.mp3'};   // 音はMixkit（商用無料・表記不要）と効果音ラボ。2026-12-11 オーナーが場面ごとに選んだもの
-  var VOL={drop:.5,ice2:.5,tink:.45,pop:.45,clink:.5,hit:.2,bird:.9}, GAP={drop:300,ice2:300,tink:300,pop:900,clink:3000,hit:300,bird:1200};
+  var BASE='media/', FILES={drop:'snd-ice1.mp3',ice2:'snd-ice2.mp3',tink:'snd-tink.mp3',pop:'snd-pop2.mp3',clink:'snd-clink2.mp3',hit:'snd-hit.mp3',popd:'snd-popdrop.mp3',soft:'snd-softpop.mp3',bird:'snd-bird.mp3'};   // 音はMixkit（商用無料・表記不要）と効果音ラボ。2026-12-11 オーナーが場面ごとに選んだもの
+  var VOL={drop:.5,ice2:.5,tink:.45,pop:.45,clink:.5,hit:.2,popd:1.1,soft:1.1,bird:.9}, GAP={drop:300,ice2:300,tink:300,pop:900,clink:3000,hit:300,popd:300,soft:300,bird:1200};
   var ctx=null, master=null, buf={}, loading=false, last={}, on=false;
   try{on=localStorage.getItem('bt-sound')==='1'}catch(e){}
   btn.hidden=false;
@@ -2439,7 +2439,7 @@ body::before{mix-blend-mode:normal;opacity:.05}   /* iPhoneで、浮かぶグラ
   if(!('MutationObserver' in window))return;
   // 一杯ごとに「ドンッ」の高さを変える（となり合う一杯で、低い・高いが入れ替わるようにはっきり変える。バブルは別の音）
   // 一杯ごとの音と高さ（ガトーショコラ・モンブラン・ショートケーキ・キウイの順。となり合う一杯で低い・高いが入れ替わる）
-  var DRINK=[['hit',.26],['hit',.36],['hit',.31],['hit',.41]];   // 2026-12-11 オーナー決定：氷が当たる瞬間だけ・低い音程・小さめ（ガトー/モンブラン/ショートケーキ/キウイ）
+  var DRINK=[['soft',1],['soft',1],['soft',1],['soft',1]];   // 2026-12-11 オーナー決定：Pixabay「Soft Subtle UI Pop」を4杯とも元の音程で
   [].forEach.call(document.querySelectorAll('.sitem'),function(el,idx){
     var was=el.classList.contains('is-on');
     new MutationObserver(function(){
