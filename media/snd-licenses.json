@@ -113,5 +113,27 @@
   "license": "Mixkit Sound Effects Free License（商用可）",
   "credit": "不要",
   "modify": "可"
+ },
+ {
+  "file": "snd-popdrop.mp3",
+  "use": "名物4杯で材料がグラスに落ちるとき（音程を変えて4種類）",
+  "source": "Pixabay",
+  "original": "dragon-studio-clean-minimal-pop-467466.mp3",
+  "author": "DRAGON-STUDIO",
+  "license": "Pixabay Content License",
+  "credit": "不要",
+  "modify": "可",
+  "edit": "0.13秒から0.26秒を切り出し、音量を下げた。ページで音程を変えて再生"
+ },
+ {
+  "file": "snd-softpop.mp3",
+  "use": "名物4杯で材料がグラスに落ちるとき（4杯とも同じ音程）",
+  "source": "Pixabay",
+  "original": "abhicreates-soft-subtle-ui-pop-sfx-348820.mp3",
+  "author": "abhicreates",
+  "license": "Pixabay Content License",
+  "credit": "不要",
+  "modify": "可",
+  "edit": "0.035秒から0.32秒を切り出し、音量を下げた"
  }
 ]
